@@ -1,25 +1,45 @@
 import { useState } from "react";
-import Header from "./components/Header";
-import Container from "./components/Container";
-import AddTask from "./components/AddTask";
-import TaskList from "./components/TaskList";
+import Container from "./components/Container/Container";
+import AddTask from "./components/AddTask/AddTask";
+import TaskList from "./components/TaskList/TaskList";
+import { PageTitle } from "./components/Header/Header.styles";
+
+type Task = {
+  text: string;
+  completed: boolean;
+};
 
 function App() {
-  const [tasks, setTasks] = useState<string[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
 
   const addTask = (newTask: string) => {
     const trimmedTask = newTask.trim();
 
     if (!trimmedTask) return;
 
-    setTasks([...tasks, trimmedTask]);
+    const newTaskObject: Task = {
+      text: trimmedTask,
+      completed: false,
+    };
+
+    setTasks([...tasks, newTaskObject]);
+  };
+
+    const toggleTask = (taskIndex: number) => {
+    setTasks((prevTasks) =>
+      prevTasks.map((task, index) =>
+        index === taskIndex
+          ? { ...task, completed: !task.completed }
+          : task
+      )
+    );
   };
 
   return (
     <Container>
-      <Header />
+      <PageTitle>Todo List</PageTitle>
       <AddTask onAddTask={addTask} />
-      <TaskList tasks={tasks} />
+      <TaskList tasks={tasks} onToggleTask={toggleTask}/>
     </Container>
   );
 }
