@@ -6,6 +6,7 @@ import {
   NoTasksBlock,
   Checkbox,
   TaskText,
+  DeleteButton,
 } from "./TaskList.styles";
 
 type TaskItem = {
@@ -16,9 +17,10 @@ type TaskItem = {
 type TaskListProps = {
   tasks: TaskItem[];
   onToggleTask: (taskIndex: number) => void;
+  onDeleteTask: (taskIndex: number) => void;
 };
 
-function TaskList({ tasks, onToggleTask }: TaskListProps) {
+function TaskList({ tasks, onToggleTask, onDeleteTask }: TaskListProps) {
   if (tasks.length === 0) {
     return <NoTasksBlock>No tasks yet.</NoTasksBlock>;
   }
@@ -34,6 +36,9 @@ function TaskList({ tasks, onToggleTask }: TaskListProps) {
               onChange={() => onToggleTask(index)}
             />
             <TaskText $completed={task.completed}>{task.text}</TaskText>
+            <DeleteButton onClick={() => onDeleteTask(index)}>
+              Delete
+            </DeleteButton>
           </TaskCard>
           <Number>{index + 1}</Number>
         </Row>
