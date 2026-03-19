@@ -52,3 +52,17 @@ export const TaskText = styled.span<{ $completed: boolean }>`
   text-decoration: ${(props) => (props.$completed ? "line-through" : "none")};
   word-break: break-word;
 `;
+
+export const DeleteButton = styled.button`
+  margin-left: auto;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: red;
+  color: white;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
+`;
